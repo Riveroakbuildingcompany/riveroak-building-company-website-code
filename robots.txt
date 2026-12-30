@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.riveroakbuilding.com/sitemap.xml
+Sitemap: https://riveroakbuilding.com/sitemap.xml
