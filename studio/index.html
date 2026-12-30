@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Design & Planning Studio | Riveroak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./studio.css"><script src="./studio.js" defer></script>
+</head>
+<body>
+<header><div class="header-inner"><a class="brand" href="/">RIVEROAK<span>BUILDING COMPANY</span></a><span class="header-title">Design & Planning Studio</span><span class="preview">Preview · no submissions</span></div></header>
+<main>
+<section class="hero"><div class="hero-copy"><p class="eyebrow">BUILD YOUR VISION</p><h1>Imagine the possibilities.</h1><p>Explore your land, choose your home's character, and develop a preliminary budget—all before your first consultation.</p><a href="#planner" class="cta">Start planning <span aria-hidden="true">↓</span></a></div><div class="hero-image"><img src="/images/Portfolio/Ridgeview-Trussville-Alabama/Ridgeview-Trussville-Finished-Home-Building-Project-Image-1.JPG" alt="Riveroak completed custom home"><span>Riveroak · Ridgeview Residence</span></div></section>
+<section id="planner" class="workspace">
+<nav class="steps" aria-label="Project steps">
+<button data-step="0" class="active"><span class="stepnum">01</span><span>Homesite<small>Find your land</small></span></button>
+<button data-step="1"><span class="stepnum">02</span><span>Design<small>Shape your vision</small></span></button>
+<button data-step="2"><span class="stepnum">03</span><span>Budget<small>Explore the investment</small></span></button>
+<button data-step="3"><span class="stepnum">04</span><span>Review<small>Save your project</small></span></button>
+</nav>
+<div class="work-grid">
+<div class="panels">
+<section class="panel" data-panel="0">
+<div class="section-head"><p class="eyebrow">HOMESITE</p><h2>Start with your land.</h2><p>Find an address or enter coordinates to explore public elevation data. Set an approximate lot size to try a concept placement.</p></div>
+<form id="lookupForm" class="lookup"><label for="address">Property address</label><div class="inline"><input id="address" placeholder="Street, city, AL ZIP" autocomplete="off" required><button class="primary" id="lookupBtn">Find property</button></div><p class="hint">Address search uses the U.S. Census geocoder; elevations use USGS. Only search details are sent.</p></form>
+<div class="tools-row"><button class="text-btn" id="demoBtn" type="button">Try the sample homesite</button><button class="text-btn" id="coordBtn" type="button">Enter coordinates instead</button><button class="text-btn" id="noLandBtn" type="button">I don't have land yet</button></div>
+<div id="coordPanel" class="coord hidden"><form id="coordForm"><div class="form-grid"><label>Latitude<input id="latitude" type="number" min="24" max="50" step="any" placeholder="33.62" required></label><label>Longitude<input id="longitude" type="number" min="-125" max="-65" step="any" placeholder="-86.60" required></label></div><button class="primary">Look up terrain</button></form></div>
+<p id="lookupStatus" class="status" role="status">Use the sample to explore all of the planning tools.</p>
+<div class="form-grid"><label>Approx. lot width (ft)<input id="lotWidth" type="number" value="160" min="25" max="1000"></label><label>Approx. lot depth (ft)<input id="lotDepth" type="number" value="220" min="25" max="1000"></label></div>
+<div class="subhead"><h3>Concept placement</h3><span id="fitStatus" class="pill">Illustrative only</span></div>
+<div class="map" id="map"><img id="mapImage" alt="Aerial imagery near selected point" hidden><div class="map-grid"></div><div id="parcel"><div id="house" tabindex="0" role="group" aria-label="Conceptual house footprint, drag or use arrow keys"><span>HOME</span></div><div id="drive"></div></div><span class="north">N ↑</span><span class="map-note" id="mapNote">Schematic sample · not a surveyed boundary</span><span id="mapAttribution" class="attribution" hidden>Imagery © Esri & contributors</span></div>
+<div class="form-grid placement"><label>Position east / west<input id="posX" type="range" min="10" max="90" value="50"></label><label>Position north / south<input id="posY" type="range" min="10" max="90" value="45"></label><label>House rotation <output id="rotationOut">0°</output><input id="rotation" type="range" min="-180" max="180" step="15" value="0"></label><label>Driveway entry<select id="entry"><option>Front</option><option>Left</option><option>Right</option></select></label></div>
+<div id="terrain" class="terrain"><div><small>Ground elevation</small><strong id="elev">—</strong></div><div><small>Sample relief</small><strong id="relief">—</strong></div><div><small>Data source</small><strong id="terrainSource">Not selected</strong></div></div>
+<p class="hint">The dashed rectangle represents your entered dimensions, not an official parcel. USGS point samples do not determine grading, flood risk, setbacks, drainage, septic suitability or whether a home can legally fit.</p>
+</section>
+<section class="panel" data-panel="1" hidden>
+<div class="section-head"><p class="eyebrow">DESIGN</p><h2>Make it yours.</h2><p>Explore architectural direction, scale and material preferences. Build a concept brief for your design meeting.</p></div>
+<div class="style-grid" id="styleGrid">
+<button type="button" class="style active" data-style="European cottage"><img src="/images/Portfolio/English-Cottage-Trussville/English-Cottage-Trussville-Alabama-house-under-construction-5.JPG" alt="Riveroak English cottage project"><span>European cottage</span></button>
+<button type="button" class="style" data-style="Transitional"><img src="/images/Portfolio/Ridgeview-Trussville-Alabama/Ridgeview-Trussville-Finished-Home-Building-Project-Image-1.JPG" alt="Riveroak Ridgeview finished home"><span>Transitional</span></button>
+<button type="button" class="style" data-style="Modern farmhouse"><img src="/images/RB-Photos/yellow-wood-and-brick-house-finished-project-photo-Riveroak-building-company.png" alt="Riveroak finished home exterior"><span>Modern farmhouse</span></button>
+</div>
+<div class="form-grid"><label>Heated square footage<input id="sqft" type="number" min="1500" max="10000" step="100" value="3200"></label><label>Stories<select id="stories"><option value="1">1 story</option><option value="1.5">1.5 stories</option><option value="2" selected>2 stories</option></select></label><label>Bedrooms<select id="beds"><option>3</option><option selected>4</option><option>5</option><option>6+</option></select></label><label>Garage<select id="garage"><option>2-car</option><option selected>3-car side-entry</option><option>3-car front-entry</option><option>Detached</option></select></label></div>
+<div class="subhead"><h3>Exterior palette</h3><span>Choose a direction</span></div>
+<div class="palette-grid"><button type="button" class="palette active" data-palette="Cream brick · warm limestone · bronze windows"><i style="--swatch:#e7dbca"></i><i style="--swatch:#a99984"></i><i style="--swatch:#534c40"></i><span>Natural warmth</span></button><button type="button" class="palette" data-palette="Medium gray brick · charcoal stone · black windows"><i style="--swatch:#96918c"></i><i style="--swatch:#575953"></i><i style="--swatch:#202320"></i><span>Moody stone</span></button><button type="button" class="palette" data-palette="White brick · cedar accents · cream trim"><i style="--swatch:#eae7dc"></i><i style="--swatch:#a37043"></i><i style="--swatch:#c9bda3"></i><span>Classic white</span></button></div>
+<label>What matters to you?<textarea id="priorities" rows="3" placeholder="Main-level primary suite, scullery, covered porch..."></textarea></label>
+<label class="upload" for="uploads"><span>＋ Add inspiration or floor plans</span><small>Images and PDF · displayed locally, not uploaded</small></label><input id="uploads" type="file" accept="image/*,application/pdf" multiple hidden><div id="fileList" class="files"></div>
+<button type="button" id="briefBtn" class="primary">Generate concept brief</button><div id="conceptBrief" class="brief hidden" aria-live="polite"></div>
+<p class="hint">Portfolio photos are Riveroak examples, not generated designs. This preview creates a structured concept brief from your choices; AI renderings and automatic floor-plan reading are not yet connected.</p>
+</section>
+<section class="panel" data-panel="2" hidden>
+<div class="section-head"><p class="eyebrow">BUDGET</p><h2>Explore the investment.</h2><p>Get a conceptual range before a detailed takeoff. Use the controls to explore a realistic starting scenario.</p></div>
+<div class="subhead"><h3>Heated area</h3><strong id="budgetSqft">3,200 sq. ft.</strong></div><input type="range" id="budgetSize" min="1500" max="6500" step="100" value="3200">
+<div class="subhead"><h3>Finish level</h3><span>Illustrative rates</span></div>
+<div class="rate-grid"><button type="button" class="rate" data-rate="210"><span>Custom</span><strong>$210</strong><small>per sq. ft.</small></button><button type="button" class="rate active" data-rate="250"><span>Premium</span><strong>$250</strong><small>per sq. ft.</small></button><button type="button" class="rate" data-rate="300"><span>Luxury</span><strong>$300</strong><small>per sq. ft.</small></button></div>
+<div class="form-grid"><label>Land purchase ($)<input type="number" id="landCost" value="0" min="0" max="10000000" step="5000"></label><label>Exceptional site allowance ($)<input type="number" id="siteCost" value="0" min="0" max="2000000" step="5000"></label><label>Contingency<select id="contingency"><option value="0">None</option><option value=".05" selected>5%</option><option value=".10">10%</option><option value=".15">15%</option></select></label><label>Target budget ($, optional)<input type="number" id="target" min="0" max="10000000" placeholder="850000"></label></div>
+<div class="budget-breakdown"><h3>Preliminary breakdown</h3><div><span>Base construction</span><strong id="baseCost">$800,000</strong></div><div><span>Exceptional site allowance</span><strong id="siteLine">$0</strong></div><div><span>Planning contingency</span><strong id="contLine">$40,000</strong></div><div><span>Land acquisition</span><strong id="landLine">$0</strong></div><div class="total"><span>Conceptual project total</span><strong id="totalCost">$840,000</strong></div></div>
+<p id="budgetStatus" class="status" role="status">Adjust the inputs to explore your scenario.</p><p class="hint">Planning demonstration only—not an offer, quote, guarantee, appraisal or lender estimate. Rates are unapproved examples; actual costs depend on plans, allowances, site conditions, utilities, permits and selections. Consult Riveroak for project-specific pricing.</p>
+</section>
+<section class="panel" data-panel="3" hidden>
+<div class="section-head"><p class="eyebrow">PROJECT SUMMARY</p><h2>Your vision, ready to discuss.</h2><p>Review the experience as a customer would. Download a planning summary including your concept, estimated budget and next steps.</p></div>
+<div id="reviewSummary" class="review-summary"></div>
+<div class="subhead"><h3>Contact details</h3><span>Optional · preview only</span></div>
+<div class="form-grid"><label>Name<input id="clientName" autocomplete="off" placeholder="Your name"></label><label>Email<input id="clientEmail" type="email" autocomplete="off" placeholder="you@example.com"></label><label>Timeline<select id="timeline"><option>Exploring options</option><option>0–6 months</option><option>6–12 months</option><option>12+ months</option></select></label><label>Phone<input id="clientPhone" type="tel" autocomplete="off" placeholder="Optional"></label></div>
+<label>Additional notes<textarea id="notes" rows="3" placeholder="Tell us about your project..."></textarea></label>
+<div class="actions"><button class="primary" id="downloadBtn" type="button">Download project summary</button><button class="secondary" id="copyBtn" type="button">Copy summary</button></div>
+<p id="reviewStatus" class="status" role="status">Nothing will be sent to Riveroak or JobTread in this preview.</p>
+</section>
+<div class="panel-footer"><button class="secondary" id="backBtn" disabled>Back</button><span id="stepCount">Step 1 of 4</span><button class="primary" id="nextBtn">Continue to design</button></div>
+</div>
+<aside class="summary"><div class="summary-photo"><img src="/images/RB-Photos/yellow-wood-and-brick-house-finished-project-photo-Riveroak-building-company.png" alt="Riveroak custom home exterior"></div><div class="summary-body"><p class="eyebrow">YOUR PROJECT</p><h2 id="summaryTitle">A home that feels like yours.</h2><div class="summary-row"><span>Homesite</span><strong id="sAddress">Not selected</strong></div><div class="summary-row"><span>Style</span><strong id="sStyle">European cottage</strong></div><div class="summary-row"><span>Heated area</span><strong id="sSqft">3,200 sq. ft.</strong></div><div class="summary-row"><span>Bedrooms / stories</span><strong id="sBeds">4 / 2</strong></div><div class="sum-total"><span>Illustrative total</span><strong id="sTotal">$840,000</strong><small>Not a construction quote</small></div><button class="text-btn summary-jump" data-step="3">Review your project</button><div class="summary-foot"><span>RIVEROAK</span><small>Designed around the way you live.</small></div></div></aside>
+</div>
+</section>
+<footer><span>Riveroak Building Company · Greater Birmingham, Alabama</span><span>Prototype · no live lead capture</span></footer>
+</main>
+</body></html>
