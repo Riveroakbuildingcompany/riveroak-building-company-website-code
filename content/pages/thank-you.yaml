@@ -2,29 +2,29 @@ seo:
   title: Thank You | Riveroak Building Company
   description: >-
     Thank you for contacting Riveroak Building Company. Our Birmingham custom home builders will connect with you soon to discuss your project.
-  canonical: https://www.riveroakbuilding.com/thank-you.html
+  canonical: https://riveroakbuilding.com/thank-you
   og_title: Thank You | Riveroak Building Company
   og_description: >-
     Thank you for reaching out to Riveroak Building Company. Our Birmingham luxury home experts will respond to your inquiry promptly.
-  og_image: https://www.riveroakbuilding.com/images/riveroak-logo.svg
+  og_image: https://riveroakbuilding.com/images/riveroak-logo.svg
   twitter_title: Thank You | Riveroak Building Company
   twitter_description: >-
     Thank you for contacting Riveroak Building Company. Our Birmingham custom home builders will follow up shortly.
-  twitter_image: https://www.riveroakbuilding.com/images/riveroak-logo.svg
+  twitter_image: https://riveroakbuilding.com/images/riveroak-logo.svg
   jsonld:
     context: https://schema.org
     type: ContactPage
     name: Thank You | Riveroak Building Company
-    url: https://www.riveroakbuilding.com/thank-you.html
+    url: https://riveroakbuilding.com/thank-you
     description: >-
       Thank you for contacting Riveroak Building Company. Our Birmingham, Alabama custom home builders will follow up on your request.
     publisher:
       type: Organization
       name: Riveroak Building Company
-      url: https://www.riveroakbuilding.com/
+      url: https://riveroakbuilding.com/
       logo:
         type: ImageObject
-        url: https://www.riveroakbuilding.com/images/riveroak-logo.svg
+        url: https://riveroakbuilding.com/images/riveroak-logo.svg
       contactPoint:
         type: ContactPoint
         contactType: Customer Service
