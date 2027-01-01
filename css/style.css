@@ -9250,3 +9250,6 @@ body.service-area-page .service-area-coverage__badges a:focus-visible {
     padding: clamp(1rem, 6vw, 1.35rem);
   }
 }
+
+/* Readable, understated contractor license disclosure. */
+.footer-license { display: block; margin-top: 0.3rem; color: #595550; font-size: 0.875rem; font-weight: 500; letter-spacing: normal; text-transform: none; }
