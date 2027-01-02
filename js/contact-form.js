@@ -5,6 +5,28 @@
     return;
   }
 
+  const isRiveroakLive = ['riveroakbuilding.com', 'www.riveroakbuilding.com'].includes(window.location.hostname);
+  const liveAction = contactForm.dataset.liveAction;
+  const isRiveroakPreview = Boolean(liveAction) && !isRiveroakLive;
+  if (isRiveroakLive && liveAction) contactForm.setAttribute('action', liveAction);
+  if (isRiveroakPreview) {
+    const notice = contactForm.querySelector('[data-db-preview-notice]');
+    if (notice) notice.hidden = false;
+  }
+  const dbParams = new URLSearchParams(window.location.search);
+  const dbStage = contactForm.querySelector('#project-stage');
+  const dbBudget = contactForm.querySelector('#project-budget');
+  const dbVision = contactForm.querySelector('#project');
+  if (dbStage && Array.from(dbStage.options).some(option => option.value === dbParams.get('stage'))) dbStage.value = dbParams.get('stage');
+  const target = Number(dbParams.get('target'));
+  const style = dbParams.get('style');
+  if (dbBudget && Number.isFinite(target) && target > 0) dbBudget.selectedIndex = target < 500000 ? 1 : target < 750000 ? 2 : target < 1000000 ? 3 : target < 1500000 ? 4 : 5;
+  if (dbVision && !dbVision.value) {
+    const interests = [];
+    if (['European cottage','Woodland modern'].includes(style)) interests.push('I am interested in the ' + style + ' concept.');
+    if (Number.isFinite(target) && target > 0 && target <= 100000000) interests.push('My initial construction budget target is ' + target.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}) + '.');
+    dbVision.value = interests.join('\n');
+  }
   const feedback = contactForm.querySelector('[data-contact-feedback]');
   const submitButton = contactForm.querySelector('button[type="submit"]');
   const birminghamTimestampField = contactForm.querySelector('[data-birmingham-timestamp]');
@@ -331,6 +353,13 @@
       contactForm.reset();
       return;
     }
+
+    if (isRiveroakPreview) {
+      setFeedback('Preview complete — no inquiry was sent.', 'success');
+      return;
+    }
+    const projectDetails = [getFieldValue('Project Stage') && 'Project stage: ' + getFieldValue('Project Stage'), getFieldValue('Estimated Construction Budget') && 'Estimated construction budget: ' + getFieldValue('Estimated Construction Budget')].filter(Boolean);
+    if (projectDetails.length) payload.project += '\n\n' + projectDetails.join('\n');
 
     if (isFormSubmitEndpoint) {
       if (submitButton) {
