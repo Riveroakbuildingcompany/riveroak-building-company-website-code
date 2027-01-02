@@ -2,7 +2,7 @@ hero:
   eyebrow: Riveroak Building Company
   title: Privacy Policy
   meta: |-
-    Effective Date: October 7, 2025
+    Effective Date: January 1, 2027
   intro:
     - paragraph: |-
         At Riveroak Building Company, we value your trust and are committed to protecting your personal information. This Privacy Policy explains what data we collect, how we use it, and the choices you have when interacting with our website or contacting us.
@@ -25,6 +25,8 @@ sections:
   - heading: 4. Cookies & Tracking Technologies
     body: |-
       Our website may use **cookies, analytics scripts, and similar technologies** to enhance performance, personalize content, and analyze visitor traffic. You can modify your browser settings to **refuse cookies** or alert you when they are being used, but some features may not function properly if cookies are disabled.
+
+      We use Google Analytics 4 to understand website traffic and how visitors interact with our site, including consultation completions and phone or email link clicks. We do not send inquiry form contents to Analytics or enable personalized advertising. Google may use cookies or similar identifiers for this measurement. [Learn how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites) or [opt out using the Google Analytics browser add-on](https://tools.google.com/dlpage/gaoptout).
   - heading: 5. Third-Party Services & Links
     body: |-
       Our website may include links to **third-party websites or embedded services** (such as Google Maps, analytics, or social media integrations). These third parties operate under their own privacy policies, and we are **not responsible for their practices.** We recommend reviewing their policies before sharing any personal information.
