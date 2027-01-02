@@ -82,3 +82,6 @@
 .db-page .db-eyebrow,.db-home .db-eyebrow{font-size:.76rem;color:var(--accent-dark);font-weight:700}
 .db-page .db-section--forest .db-eyebrow{color:#e9d7b7}
 .db-page .db-small{font-size:.85rem}
+
+.db-preview-notice:not([hidden]){display:block}
+.db-preview-notice[hidden]{display:none!important}
