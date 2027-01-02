@@ -50,6 +50,7 @@
   <!-- ============================= -->
   <link rel="stylesheet" href="css/style.css" />
   <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="/css/design-build.css" />
 </head>
 
 <body class="contact-page-body">
@@ -75,6 +76,7 @@
     <div class="home-menu-inner">
       <a href="about.html">About</a>
       <a href="portfolio/portfolio.html">Portfolio</a>
+      <a href="/design-build">Design &amp; Build</a>
       <a href="riveroak-building-company-process.html">Process</a>
       <a href="service-areas.html">Service Areas</a>
       <a href="contact.html">Contact</a>
@@ -190,7 +192,7 @@
             </div>
                       <form
               class="contact-panel contact-form"
-              action="https://formsubmit.co/zac@riveroakbuilding.com"
+              action="/thank-you.html" data-live-action="https://formsubmit.co/zac@riveroakbuilding.com"
               method="POST"
               name="contact"
             >
@@ -260,6 +262,14 @@
                 autocomplete="address-level2"
               />
 
+              <label for="project-stage">Where are you in the process? <span class="db-optional">(optional)</span></label>
+              <select class="db-select" id="project-stage" name="Project Stage">
+                <option value="">Select your starting point</option><option>Looking for land</option><option>Design</option><option>Plans ready</option><option>Ready to build</option>
+              </select>
+              <label for="project-budget">Estimated construction budget <span class="db-optional">(optional)</span></label>
+              <select class="db-select" id="project-budget" name="Estimated Construction Budget">
+                <option value="">Select a range</option><option>Under $500,000</option><option>$500,000–$750,000</option><option>$750,000–$1 million</option><option>$1 million–$1.5 million</option><option>$1.5 million+</option><option>Not determined</option>
+              </select>
               <label for="project">Tell us about your vision</label>
               <textarea
                 id="project"
@@ -275,6 +285,7 @@
                 aria-live="polite"
               ></p>
 
+              <p class="db-preview-notice" data-db-preview-notice hidden>Preview only. This form will not send an inquiry.</p>
               <button type="submit" class="btn btn-primary">
                 Request a consultation
               </button>
@@ -341,7 +352,8 @@
             <nav class="contact-footer__nav" aria-label="Footer navigation">
               <a href="/about.html">About</a>
               <a href="/portfolio/portfolio.html">Portfolio</a>
-              <a href="/riveroak-building-company-process.html">Process</a>
+              <a href="/design-build">Design &amp; Build</a>
+      <a href="/riveroak-building-company-process.html">Process</a>
               <a href="/contact.html" class="active">Contact</a>
             </nav>
           </div>

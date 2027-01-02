@@ -1,3 +1,14 @@
+// Add the design-build destination to existing templates, including older portfolio pages.
+document.querySelectorAll('.home-menu-inner, .contact-footer__nav').forEach(menu => {
+  if (menu.querySelector('a[href="/design-build"]')) return;
+  const link = document.createElement('a');
+  link.href = '/design-build';
+  link.textContent = 'Design & Build';
+  const process = Array.from(menu.querySelectorAll('a')).find(a => a.textContent.trim() === 'Process');
+  if (process && process.parentElement === menu) menu.insertBefore(link, process);
+  else menu.append(link);
+});
+
 // ========================= Global Navigation (Desktop) =========================
 // Controls the standard navigation toggle used on secondary page templates.
 const navToggle = document.querySelector('.nav-toggle');

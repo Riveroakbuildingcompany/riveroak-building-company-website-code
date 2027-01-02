@@ -7,6 +7,21 @@
 ##################################
 
 [[redirects]]
+  from = "/design-build"
+  to = "/design-build.html"
+  status = 200
+
+[[redirects]]
+  from = "/homesite-analysis"
+  to = "/homesite-analysis.html"
+  status = 200
+
+[[redirects]]
+  from = "/preconstruction-example"
+  to = "/preconstruction-example.html"
+  status = 200
+
+[[redirects]]
   from = "/about"
   to = "/about.html"
   status = 200
