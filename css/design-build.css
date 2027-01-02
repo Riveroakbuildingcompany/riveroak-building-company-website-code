@@ -85,3 +85,6 @@
 
 .db-preview-notice:not([hidden]){display:block}
 .db-preview-notice[hidden]{display:none!important}
+
+/* Preserve the actual image proportions rather than the HTML fallback dimensions. */
+.db-figure img,.db-card--image img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
