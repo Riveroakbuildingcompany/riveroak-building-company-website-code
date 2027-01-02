@@ -1,3 +1,92 @@
+// Riveroak Google Analytics 4: production-only, no inquiry contents or ad personalization.
+(() => {
+  const liveHosts = ['riveroakbuilding.com', 'www.riveroakbuilding.com'];
+  if (!liveHosts.includes(window.location.hostname) || window.RiveroakAnalytics ||
+      navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
+
+  const measurementId = 'G-0NEB1V39FL';
+  const pendingKey = 'riveroak.analytics.pendingConsultation';
+  const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
+  const cleanUrl = (raw, keepCampaigns = false) => {
+    try {
+      const url = new URL(raw);
+      if (!['http:', 'https:'].includes(url.protocol)) return '';
+      const campaign = new URLSearchParams();
+      if (keepCampaigns) {
+        for (const key of campaignKeys) {
+          const value = url.searchParams.get(key);
+          // Keep normal campaign labels, not arbitrary input or contact details.
+          if (value && /^[a-zA-Z0-9 _.-]{1,100}$/.test(value) && !/\d{7,}/.test(value)) {
+            campaign.set(key, value);
+          }
+        }
+      }
+      url.search = campaign.toString();
+      url.hash = '';
+      return url.href;
+    } catch (_) {
+      return '';
+    }
+  };
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  const gtag = window.gtag;
+  gtag('consent', 'default', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+  gtag('js', new Date());
+  gtag('config', measurementId, {
+    send_page_view: true,
+    page_location: cleanUrl(window.location.href, true),
+    page_referrer: cleanUrl(document.referrer),
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.appendChild(tag);
+
+  const track = (name, params = {}) => {
+    gtag('event', name, { ...params, page_location: cleanUrl(window.location.href, true) });
+  };
+  window.RiveroakAnalytics = {
+    beginConsultation: () => {
+      try { sessionStorage.setItem(pendingKey, String(Date.now())); } catch (_) {}
+    },
+    consultationConfirmed: () => {
+      // A successful response or return from the inquiry service, never the attempt.
+      try { sessionStorage.removeItem(pendingKey); } catch (_) {}
+      track('generate_lead', { lead_type: 'consultation' });
+    }
+  };
+
+  // Track intent without recording actual telephone numbers or email addresses.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    const href = (link.getAttribute('href') || '').toLowerCase();
+    if (href.startsWith('tel:')) track('phone_click');
+    else if (href.startsWith('mailto:')) track('email_click');
+  }, { capture: true });
+
+  // FormSubmit returns to this same-origin thank-you page. Require a recent
+  // validated submission marker so direct visits and refreshes do not count.
+  if (/^\/thank-you(?:\.html)?\/?$/.test(window.location.pathname)) {
+    try {
+      const submittedAt = Number(sessionStorage.getItem(pendingKey));
+      const age = Date.now() - submittedAt;
+      if (submittedAt > 0 && age >= 0 && age < 30 * 60 * 1000) {
+        window.RiveroakAnalytics.consultationConfirmed();
+      }
+    } catch (_) {}
+  }
+})();
+
 // Add the design-build destination to existing templates, including older portfolio pages.
 document.querySelectorAll('.home-menu-inner, .contact-footer__nav').forEach(menu => {
   if (menu.querySelector('a[href="/design-build"]')) return;

@@ -367,6 +367,7 @@
         submitButton.textContent = 'Sending...';
       }
 
+      window.RiveroakAnalytics?.beginConsultation();
       contactForm.submit();
       return;
     }
@@ -399,6 +400,7 @@
       }
 
       setFeedback(successMessage, 'success');
+      window.RiveroakAnalytics?.consultationConfirmed();
 
       contactForm.reset();
     } catch (error) {
